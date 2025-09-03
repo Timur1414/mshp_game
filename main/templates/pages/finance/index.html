@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1 class="text-center">Finance.</h1>
+    <form class="m-2">
+        <input class="form-control" type="text" id="search_input" placeholder="username, first_name or last_name" oninput="search()">
+    </form>
+    <div class="m-2" id="cards">
+        {% for user in users %}
+            {% include "pages/finance/usercard.html" %}
+        {% empty %}
+            <p>No users.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    async function search() {
+        let input = document.getElementById('search_input').value.toLowerCase();
+        let cards_div = document.getElementById('cards');
+    
+        let response = await fetch(`/search_users/?value=${input}&type=finance`);
+        let data = await response.json()
+        cards_div.innerHTML = data['html'];
+    }
+{% endblock %}

@@ -1,0 +1,17 @@
+<p>
+    <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#collapse{{ user.id }}">
+        {{ user.username }}
+    </button>
+</p>
+<div class="collapse" id="collapse{{ user.id }}">
+    <div class="card card-body">
+        <img src="{{ user.avatar.url }}" alt="avatar" class="img-fluid rounded" style="width: 100px; height: auto;">
+        {{ user.first_name }} {{ user.last_name }}<br>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input name="user_id" type="hidden" value="{{ user.id }}">
+            <input class="btn btn-success" type="submit" value="Set event">
+        </form>
+    </div>
+</div>

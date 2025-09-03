@@ -1,0 +1,19 @@
+<p>
+    <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#collapse{{ user.id }}">
+        {{ user.username }}
+    </button>
+</p>
+<div class="collapse" id="collapse{{ user.id }}">
+    <div class="card card-body">
+        <img src="{{ user.avatar.url }}" alt="avatar" class="img-fluid rounded" style="width: 100px; height: auto;">
+        {{ user.first_name }} {{ user.last_name }}<br>
+        <a class="text-success" href="{% url 'prize' id=user.id %}">Премия</a>
+        <a class="text-danger" href="{% url 'fine' id=user.id %}">Штраф</a>
+        <form method="POST" action="{% url 'add_money' %}">
+            {% csrf_token %}
+            <input name="user_id" type="hidden" value="{{ user.id }}">
+            <input name="value" type="number" placeholder="100">
+            <input class="btn btn-success" type="submit" value="Дать денег">
+        </form>
+    </div>
+</div>

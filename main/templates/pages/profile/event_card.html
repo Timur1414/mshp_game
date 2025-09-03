@@ -1,0 +1,11 @@
+<div class="mb-3 p-2 border border-5 rounded
+            {% if event.status == "Pending" %}
+                border-warning
+            {% elif event.status == "Win" %}
+                border-success
+            {% else %}
+                border-danger
+            {% endif %}
+            ">
+    <p>{{ event.event }}</p>
+</div>
