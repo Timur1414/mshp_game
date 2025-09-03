@@ -431,4 +431,4 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/python,venv,pycharm,django,linux,windows
 /.venv/
-/.idea/
+.idea/*
